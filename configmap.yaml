@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pulseboard-config
+  namespace: pulseboard
+data:
+  APP_ENV: "practice"
+  APP_MESSAGE: "Hello from pulseboard on K8s"
+  
