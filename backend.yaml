@@ -15,10 +15,14 @@ spec:
     spec:
       containers:
         - name: backend
+<<<<<<< HEAD
           image: mogahed/pulseboard-backend:e5231e30193d71fe2a1fc9e57e719c3a2625dcaf
           args:
             - "-text=$(APP_MESSAGE)"
             - "-listen=:5678"
+=======
+          image: mogahed/pulseboard-backend:latest
+>>>>>>> 4d86edd (fix(backend): remove http-echo args for fastapi container)
           envFrom:
             - configMapRef:
                 name: pulseboard-config
