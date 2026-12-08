@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: mogahed/pulseboard-frontend:f6af714084fe439598dc8fb79a0c0125295876c6
+          image: mogahed/pulseboard-frontend:46092a2e02955447e8c376724624b28e8315fdf5
           ports:
             - containerPort: 80
 ---
