@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/mogahed22/PulseBoard.git
     targetRevision: main
-    path: /PulseBoard
+    path: .
   destination:
     server: https://kubernetes.default.svc
     namespace: pulseboard
