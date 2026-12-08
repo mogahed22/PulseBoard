@@ -15,10 +15,17 @@ spec:
     spec:
       containers:
         - name: backend
-          image: mogahed/pulseboard-backend:5d841a8650a388228bc6ba50f1f1b66e0d40f486
-          envFrom:
-            - configMapRef:
-                name: pulseboard-config
+          image: mogahed/pulseboard-backend:latest
+          env:
+            - name: REDIS_HOST
+              value: "pulseboard-redis-headless"
+            - name: REDIS_PORT
+              value: "6379"
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pulseboard-redis-secret
+                  key: REDIS_PASSWORD
           ports:
             - containerPort: 8000
           readinessProbe:

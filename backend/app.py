@@ -5,11 +5,14 @@ from prometheus_fastapi_instrumentator import Instrumentator
 
 REDIS_HOST = os.getenv("REDIS_HOST", "pulseboard-redis-headless")
 REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
+REDIS_PASSWORD = os.getenv("REDIS_PASSWORD")
 
 app = FastAPI(title="PulseBoard Backend")
 Instrumentator().instrument(app).expose(app, endpoint="/metrics")
 
-r = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, decode_responses=True)
+r = redis.Redis(
+    host=REDIS_HOST, port=REDIS_PORT, 
+    password=REDIS_PASSWORD,decode_responses=True)
 
 @app.get("/health")
 def health():
