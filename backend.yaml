@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: mogahed/pulseboard-backend:latest
+          image: mogahed/pulseboard-backend:8383a8187ce2486b2c00bef330fe68c7b0284b53
           env:
             - name: REDIS_HOST
               value: "pulseboard-redis-headless"
