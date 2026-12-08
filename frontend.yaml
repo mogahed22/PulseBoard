@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: nginx:1.27-alpine
+          image: mogahed/pulseboard-frontend:latest
           ports:
             - containerPort: 80
 ---
